@@ -1,0 +1,22 @@
+{
+  "name": "pomodoro-app",
+  "version": "1.0.0",
+  "description": "桌面番茄钟 - Pomodoro Timer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "pomodoro",
+    "timer",
+    "productivity"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "electron-store": "^11.0.2"
+  },
+  "devDependencies": {
+    "electron": "^34.5.4"
+  }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍅 番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ── 头部标题栏 ──────────────────────────── -->
+    <header class="header">
+      <h1>🍅 番茄钟</h1>
+      <div class="header-actions">
+        <button id="btn-always-on-top" class="icon-btn" title="窗口置顶">📌</button>
+        <button id="btn-settings" class="icon-btn" title="设置">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ── 计时器区域 ──────────────────────────── -->
+    <section class="timer-section" id="timer-section">
+      <div class="session-label" id="session-label">准备开始</div>
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="pomodoro-count" id="pomodoro-count">
+        <span id="completed-tomatoes"></span>
+      </div>
+      <div class="current-task" id="current-task-display"></div>
+      <div class="timer-controls">
+        <button id="btn-start" class="btn btn-primary">▶ 开始</button>
+        <button id="btn-pause" class="btn btn-warning" style="display:none">⏸ 暂停</button>
+        <button id="btn-reset" class="btn btn-danger" style="display:none">↺ 重置</button>
+        <button id="btn-skip" class="btn btn-skip" style="display:none">跳过 ▸▸</button>
+      </div>
+    </section>
+
+    <!-- ── 任务列表 ──────────────────────────────── -->
+    <section class="task-section">
+      <h3>📋 任务列表</h3>
+      <div class="task-input-row">
+        <input type="text" id="task-input" placeholder="添加新任务..." maxlength="80">
+        <button id="btn-add-task" class="btn btn-small">添加</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+
+    <!-- ── 统计面板 ──────────────────────────────── -->
+    <section class="stats-section">
+      <h3>📊 今日统计</h3>
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-today">0</span>
+          <span class="stat-label">今日🍅</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-week">0</span>
+          <span class="stat-label">本周🍅</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">总计🍅</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── 设置弹窗 ──────────────────────────────── -->
+  <div id="settings-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h2>⚙️ 设置</h2>
+      <div class="setting-row">
+        <label>工作时长 (分钟)</label>
+        <input type="number" id="set-work" min="1" max="120" value="25">
+      </div>
+      <div class="setting-row">
+        <label>短休息时长 (分钟)</label>
+        <input type="number" id="set-short-break" min="1" max="60" value="5">
+      </div>
+      <div class="setting-row">
+        <label>长休息时长 (分钟)</label>
+        <input type="number" id="set-long-break" min="1" max="60" value="20">
+      </div>
+      <div class="setting-row">
+        <label>长休息间隔 (番茄数)</label>
+        <input type="number" id="set-long-interval" min="1" max="10" value="4">
+      </div>
+      <div class="setting-row">
+        <label>提示音</label>
+        <input type="checkbox" id="set-sound" checked>
+      </div>
+      <div class="setting-row">
+        <label>桌面通知</label>
+        <input type="checkbox" id="set-notification" checked>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-save-settings" class="btn btn-primary">保存</button>
+        <button id="btn-close-settings" class="btn btn-danger">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

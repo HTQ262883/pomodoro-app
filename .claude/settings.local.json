@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($timeout = 300; $elapsed = 0; while \\($elapsed -lt $timeout\\) { $p = Get-Process -Id 36652 -ErrorAction SilentlyContinue; if \\(-not $p\\) { Write-Output \"Installer process has finished\"; try { $v = & \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\" --version 2>&1; Write-Output \"Git: $v\" } catch { Write-Output \"Git not found at default path yet\"; try { $v = git --version 2>&1; Write-Output \"Git in PATH: $v\" } catch { Write-Output \"Git not in PATH either\" } }; break } Write-Output \"Waiting... \\($elapsed s\\)\"; Start-Sleep -Seconds 10; $elapsed += 10 } if \\($elapsed -ge $timeout\\) { Write-Output \"Timeout waiting for installer\" })",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; & $git config --global user.name \"HTQ262883\"; & $git config --global user.email \"3130476332@qq.com\"; & $git config --global init.defaultBranch main; Write-Output \"=== Git 全局配置 ===\"; & $git config --global --list)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; $sshKeygen = \"C:\\\\Program Files\\\\Git\\\\usr\\\\bin\\\\ssh-keygen.exe\"; if \\(-not \\(Test-Path \"$env:USERPROFILE\\\\.ssh\\\\id_ed25519\"\\)\\) { & $sshKeygen -t ed25519 -C \"3130476332@qq.com\" -N '\"\"' -f \"$env:USERPROFILE\\\\.ssh\\\\id_ed25519\" 2>&1; Write-Output \"SSH key generated\" } else { Write-Output \"SSH key already exists\" })",
+      "PowerShell(New-Item *)",
+      "PowerShell($sshKeygen = \"C:\\\\Program Files\\\\Git\\\\usr\\\\bin\\\\ssh-keygen.exe\"; & $sshKeygen -t ed25519 -C \"3130476332@qq.com\" -N '\"\"' -f \"$env:USERPROFILE\\\\.ssh\\\\id_ed25519\" 2>&1)",
+      "PowerShell($ssh = \"C:\\\\Program Files\\\\Git\\\\usr\\\\bin\\\\ssh.exe\"; & $ssh -T git@github.com 2>&1)",
+      "PowerShell(Out-File *)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; Set-Location \"E:\\\\claude\\\\cc-first\"; & $git init; & $git remote add origin git@github.com:HTQ262883/pomodoro-app.git; Write-Output \"Git repo initialized and remote added\")",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; Set-Location \"E:\\\\claude\\\\cc-first\"; & $git add -A; & $git commit -m \"初始化番茄钟应用\"; Write-Output \"Initial commit done\")"
+    ]
+  }
+}
